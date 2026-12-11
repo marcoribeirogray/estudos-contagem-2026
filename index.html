@@ -421,11 +421,18 @@ function limparRepetidas(pags){
     return pags.length<3||cont[norm(l)]<lim;
   }));
 }
+function dividirGrade(l){
+  const ms=[...l.matchAll(/(?:^|\s)\(?([A-E])\)\s+/g)];
+  if(ms.length<2||ms[0].index!==0) return null;
+  const ls=ms.map(m=>m[1]);
+  if(new Set(ls).size!==ls.length||ls.some((x,i)=>i&&x<=ls[i-1])) return null;
+  return ms.map((m,i)=>[m[1],l.slice(m.index+m[0].length,i+1<ms.length?ms[i+1].index:l.length).trim()]);
+}
 function analisar(pagsBrutas,numerico){
   const pags=limparRepetidas(pagsBrutas);
   const qs=[],textos=[],vistos=new Set();
-  let disc="Geral",cur=null,buf=[],textoAtual=null,fora=false,ultimo=0;
-  const fechar=()=>{ if(!cur) return; cur.enun=juntar(cur.enunL); cur.alts=cur.alts.map(([l,ls])=>[l,juntar(ls)]); delete cur.enunL; delete cur.prox; qs.push(cur); cur=null; };
+  let disc="Geral",cur=null,buf=[],textoAtual=null,textoAte=999,fora=false,ultimo=0;
+  const fechar=()=>{ if(!cur) return; cur.enun=juntar(cur.enunL); cur.alts=cur.alts.sort((a,b)=>a[0]<b[0]?-1:1).map(([l,ls])=>[l,juntar(ls)]); delete cur.enunL; delete cur.prox; delete cur.depois; qs.push(cur); cur=null; };
   pags.forEach((ls,pi)=>{ for(const l of ls){
     let mq=null;
     if(numerico){ const m=l.match(RE_Q2); if(m&&+m[1]===ultimo+1) mq=m; }
@@ -436,22 +443,27 @@ function analisar(pagsBrutas,numerico){
       fechar(); fora=false; vistos.add(n); ultimo=n;
       const t=juntar(buf); buf=[];
       const enunL=mq[2]?[mq[2]]:[];
-      if(t.length>=200){ textos.push(t); textoAtual=textos.length-1; }
+      if(t.length>=200){ textos.push(t); textoAtual=textos.length-1; const mr=t.slice(0,160).match(/quest[õoã]\w*\s*(?:de\s*)?(\d{1,3})\s*(?:e|a|até|-|–)\s*(\d{1,3})/i); textoAte=mr?+mr[2]:999; }
+      if(n>textoAte) textoAtual=null;
       else if(t.length>=20) enunL.unshift(t);
       cur={n,disc,pag:pi+1,texto:textoAtual,enunL,alts:[],prox:0};
       continue;
     }
     if(ehFim(l)){ fechar(); fora=true; buf=[]; continue; }
-    if(ehDisc(l)){ fechar(); disc=nomeDisc(l); textoAtual=null; buf=[]; continue; }
+    if(ehDisc(l)){ fechar(); disc=nomeDisc(l); textoAtual=null; buf=[]; fora=false; continue; }
     if(fora) continue;
     if(cur){
-      const ma=l.match(RE_ALT);
-      if(ma&&ma[1].toUpperCase()==="ABCDE"[cur.prox]){ cur.alts.push([ma[1].toUpperCase(),ma[2]?[ma[2]]:[]]); cur.prox++; continue; }
+      const grade=dividirGrade(l),ma=l.match(RE_ALT),letra=grade?grade[0][0]:ma&&ma[1].toUpperCase();
+      if(letra==="A"&&cur.alts.length&&!cur.depois){ cur.enunL.push(...cur.alts.map(([x,ls])=>x+") "+ls.join(" "))); cur.alts=[]; cur.prox=0; }
+      const falta=[..."ABCDE"].find(x=>!cur.alts.some(a=>a[0]===x));
+      if(cur.depois&&falta&&letra===falta&&cur.alts.length){ cur.alts[cur.alts.length-1][1].push(...buf); buf=[]; cur.depois=false; }
+      if(!cur.depois&&grade&&grade.every(([g])=>!cur.alts.some(a=>a[0]===g))&&grade[0][0]===falta){ for(const [g,t] of grade) cur.alts.push([g,t?[t]:[]]); cur.prox=cur.alts.length; continue; }
+      if(!cur.depois&&!grade&&ma&&ma[1].toUpperCase()===falta){ cur.alts.push([ma[1].toUpperCase(),ma[2]?[ma[2]]:[]]); cur.prox=cur.alts.length; continue; }
       if(cur.prox===0){ cur.enunL.push(l); continue; }
-      const alt=cur.alts[cur.prox-1][1];
-      const fimAlt=alt.length>=3||/[.;?!]$/.test(alt[alt.length-1]||"");
-      if(cur.prox<4||!fimAlt){ alt.push(l); continue; }
-      buf.push(l); continue;
+      const alt=cur.alts[cur.alts.length-1][1],ult=alt[alt.length-1]||"";
+      const continua=alt.length<10&&(/^[a-zà-ü0-9“"'(«]/.test(l)||(ult.length>=35&&!/[.;?!:]["”»)]?$/.test(ult)));
+      if(!cur.depois&&(cur.prox<4||continua)){ alt.push(l); continue; }
+      cur.depois=true; buf.push(l); continue;
     }
     buf.push(l);
   }});
@@ -639,7 +651,7 @@ const dc=()=>(diario[perfilId]||=dLer(perfilId));
 function dGravar(){ try{ localStorage.setItem("contagem26-d-"+perfilId,JSON.stringify(dc())); }catch(e){} }
 const hoje=()=>{ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
 const RE_REF=/alternativa|anteriores|(todas|nenhuma) as|\b[A-E] e [A-E]\b|\b[A-E], [A-E]\b|\([A-E]\)/i;
-const podeEmbaralhar=(p,q)=>q.alts.length===5&&(p.propria||!q.alts.some(([,t])=>RE_REF.test(t)));
+const podeEmbaralhar=(p,q)=>q.alts.length>=4&&q.alts.every(([l],i)=>l==="ABCDE"[i])&&(p.propria||!q.alts.some(([,t])=>RE_REF.test(t)));
 let rascunho=null,sessao=null;
 
 function renderRecom(){
