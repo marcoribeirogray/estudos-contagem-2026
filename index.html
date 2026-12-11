@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estudos">
+<meta name="theme-color" content="#ffd84a">
+<link rel="apple-touch-icon" href="icone.png">
+<title>Estudos Contagem 2026</title>
+<meta name="claude:search" content="Plataforma de estudos para o concurso da Prefeitura de Contagem 2026, banca IBGP. Cada candidato tem seu perfil e marca os assuntos do edital como não visto, estudando ou visto, com progresso por disciplina e a data da prova. Tem a estrutura da prova, backup em arquivo e conferência com o PDF oficial do conteúdo programático. Parece um painel de trilha de estudos ou checklist de edital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#5b6672,#9aa6b2);--line:light-dark(#e3e7eb,#26303a);--panel:light-dark(#f4f6f8,#18202a);--y:#ffd84a;--yink:#101418;--ok:light-dark(#1f7a4d,#4fc28a);--mid:light-dark(#9a6a00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+a{color:inherit}
+header,main{max-width:1240px;margin:0 auto;padding:0 16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px 8px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:24px;line-height:1.15;margin:32px 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.perfis{display:flex;gap:8px;flex-wrap:wrap}
+.perfis button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;margin-top:12px}
+.slab{background:var(--y);color:var(--yink);border-radius:14px;padding:22px}
+.slab b{display:block;font-size:clamp(40px,7vw,72px);line-height:1.05;font-weight:800;margin:4px 0}
+.slab p{margin:6px 0 0}
+.resumo{border:1px solid var(--line);border-radius:14px;padding:18px}
+.resumo .top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:10px}
+.resumo .top strong{font-size:34px;font-weight:800}
+.bar{height:10px;background:var(--panel);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .v{background:var(--ok)}.bar .e{background:var(--mid)}
+.disc{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:8px 12px;align-items:center;font-size:14px;margin-top:10px}
+.disc span:last-child{text-align:end;color:var(--slate)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+nav button[aria-selected=true]{background:var(--panel);border-color:var(--ink)}
+.filtro{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.filtro input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);flex:1 1 220px}
+.filtro button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+section.d{margin-top:22px}
+section.d>h3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+section.d>h3 small{color:var(--slate);font-weight:600;font-size:14px}
+details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1;font-weight:700}
+summary .c{font-size:13px;color:var(--slate);white-space:nowrap}
+ul.itens{list-style:none;margin:0;padding:0 8px 8px}
+ul.itens li{display:flex;gap:10px;align-items:flex-start;padding:6px;border-top:1px solid var(--line)}
+ul.itens li:first-child{border-top:0}
+ul.itens li span{flex:1;padding-top:10px}
+.st{flex:none;width:8.5em;font-size:14px}
+.st[data-s="1"]{background:light-dark(#fff3c4,#3a3110);border-color:var(--mid)}
+.st[data-s="2"]{background:light-dark(#dff3e8,#123222);border-color:var(--ok)}
+.aviso{font-size:14px;color:var(--slate);margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--slate)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-size:14px}
+.pdftxt{white-space:pre-wrap;font-size:14px;max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+mark{background:var(--y);color:var(--yink)}
+.sync{font-size:13px;color:var(--slate)}
+footer{max-width:1240px;margin:40px auto 24px;padding:0 16px;font-size:13px;color:var(--slate)}
+[hidden]{display:none!important}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.disc{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}.st{width:7.5em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Estudos Contagem 2026</h1>
+  <div class="perfis" id="perfis" role="group" aria-label="Candidato"></div>
+</header>
+<main>
+  <div class="hero">
+    <div class="slab"><p>Dia da prova</p><b class="data">24/01/2027</b><p>Domingo, das 14h45 às 18h45. Portões das 13h30 às 14h30.</p></div>
+    <div class="resumo">
+      <div class="top"><strong id="pct">0%</strong><span id="pctTxt">do edital visto</span><span class="sync" id="sync">Carregando…</span></div>
+      <div class="bar" id="barGeral"></div>
+      <div id="discs"></div>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="tab-trilha" aria-selected="true" data-v="trilha">Trilha do edital</button>
+    <button role="tab" id="tab-prova" aria-selected="false" data-v="prova">Como é a prova</button>
+    <button role="tab" id="tab-pdf" aria-selected="false" data-v="pdf">Conferir com o PDF</button>
+    <button role="tab" id="tab-backup" aria-selected="false" data-v="backup">Backup</button>
+  </nav>
+
+  <div id="v-trilha">
+    <div class="filtro">
+      <input id="busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto">
+      <div class="perfis" role="group" aria-label="Filtro" id="filtros">
+        <button data-f="todos" aria-pressed="true">Todos</button>
+        <button data-f="0" aria-pressed="false">Não vistos</button>
+        <button data-f="1" aria-pressed="false">Estudando</button>
+        <button data-f="2" aria-pressed="false">Vistos</button>
+      </div>
+    </div>
+    <p class="aviso">Toque no estado de um assunto para mudar: não visto, estudando, visto. Texto organizado a partir do Anexo IV da Retificação 03, validado em 11/12/2026. Em caso de dúvida, vale o PDF oficial (aba Conferir com o PDF).</p>
+    <div id="trilha"></div>
+  </div>
+
+  <div id="v-prova" hidden>
+    <h2>Prova objetiva: 45 questões, 100 pontos</h2>
+    <table class="stack"><thead><tr><th>Conteúdo</th><th>Questões</th><th>Pontos cada</th><th>Total</th></tr></thead><tbody>
+      <tr><td>Conhecimentos Específicos</td><td>20</td><td>3</td><td>60</td></tr>
+      <tr><td>Língua Portuguesa</td><td>10</td><td>2</td><td>20</td></tr>
+      <tr><td>Raciocínio Lógico</td><td>5</td><td>2</td><td>10</td></tr>
+      <tr><td>Conhecimentos Gerais do Município</td><td>10</td><td>1</td><td>10</td></tr>
+    </tbody></table>
+    <p>Questões com 4 alternativas. Aprovação com 60 dos 100 pontos e nenhum conteúdo zerado (item 10.1).</p>
+    <h2>Discursiva: 2 questões de 15 pontos</h2>
+    <p>Caso prático de Conhecimentos Específicos, até 10 linhas por resposta. Aprovação com 18 de 30 pontos.</p>
+    <table class="stack"><thead><tr><th>Critério por questão</th><th>Pontos</th><th>Desconto por erro</th></tr></thead><tbody>
+      <tr><td>Conhecimento do conteúdo (CP)</td><td>6,0</td><td>2,0</td></tr>
+      <tr><td>Pertinência dos argumentos (PR)</td><td>3,0</td><td>1,0</td></tr>
+      <tr><td>Estruturação lógica (EL)</td><td>3,0</td><td>1,0</td></tr>
+      <tr><td>Compreensão linguística (CL)</td><td>1,5</td><td>0,5</td></tr>
+      <tr><td>Expressão clara e concisa (EC)</td><td>1,5</td><td>0,5</td></tr>
+    </tbody></table>
+    <p>Só têm a discursiva corrigida os melhores da objetiva: no 508, os 20 primeiros da ampla concorrência; no 509, os 80 primeiros.</p>
+    <h2>Nota final e desempate</h2>
+    <p>Objetiva + discursiva + títulos (até 6,5 pontos). Desempate: idade de 60 anos ou mais, discursiva, Específicos, Português, Raciocínio Lógico, Conhecimentos Gerais, função de jurado, maior idade.</p>
+    <h2>Fontes oficiais</h2>
+    <ul>
+      <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/25264/?file=site/anexos/739/04%20-%20ANEXO%20IV%20-%20CONTEUDOS%20PROGRAMAT_Retif%203.pdf">Anexo IV, conteúdos programáticos (Retificação 03)</a></li>
+      <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/23770/?file=site/anexos/739/03%20-%20ANEXO%20III%20-%20QUADRO%20DE%20PROVAS_Retif%203.pdf">Anexo III, quadro de provas (Retificação 03)</a></li>
+      <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/24133/?file=site/anexos/739/MATERIAL%20DE%20ESTUDO.pdf">Material de estudo oficial de Conhecimentos Gerais do Município</a></li>
+      <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/23767/?file=site/anexos/739/00%20-%20EDITAL%2001-2026%20-%20CONTAGEM_Retif%203.pdf">Edital 01/2026 consolidado</a></li>
+    </ul>
+  </div>
+
+  <div id="v-pdf" hidden>
+    <h2>Conferir com o PDF oficial</h2>
+    <p>Baixe o <a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/25264/?file=site/anexos/739/04%20-%20ANEXO%20IV%20-%20CONTEUDOS%20PROGRAMAT_Retif%203.pdf">Anexo IV oficial</a> e escolha o arquivo aqui. O texto aparece abaixo, letra por letra, para comparar com a trilha. O arquivo é lido só neste aparelho e não é enviado para lugar nenhum.</p>
+    <div class="card">
+      <input type="file" id="pdfIn" accept="application/pdf" aria-label="Escolher o PDF do Anexo IV">
+      <p class="sync" id="pdfSt"></p>
+      <div class="filtro" id="pdfBuscaBox" hidden><input id="pdfBusca" type="search" placeholder="Buscar no PDF, ex.: 508 ou LGPD" aria-label="Buscar no PDF"></div>
+      <div class="pdftxt" id="pdfTxt" hidden></div>
+    </div>
+  </div>
+
+  <div id="v-backup" hidden>
+    <h2>Backup do perfil</h2>
+    <p id="bkInfo">O progresso fica salvo na sua conta. O backup é uma cópia extra, em arquivo, de um perfil por vez.</p>
+    <div class="card">
+      <h3>Exportar</h3>
+      <button id="btnBaixar" hidden>Baixar backup .json</button>
+      <button id="btnCopiar">Copiar backup</button>
+      <p class="sync" id="expSt"></p>
+    </div>
+    <div class="card">
+      <h3>Importar</h3>
+      <p>Escolha o arquivo ou cole o texto do backup. Isso substitui o progresso do perfil aberto.</p>
+      <input type="file" id="impFile" accept="application/json,.json" aria-label="Escolher arquivo de backup">
+      <textarea id="impTxt" aria-label="Texto do backup"></textarea>
+      <button id="btnImp">Importar para este perfil</button>
+      <p class="sync" id="impSt"></p>
+    </div>
+  </div>
+</main>
+<footer>Fase 1 · Dados de cada perfil ficam separados. Conteúdo do Edital 01/2026 do Município de Contagem, banca IBGP, Retificação 03.</footer>
+<script>
+{
+const PERFIS = [
+  {id:"marco", nome:"Marco", cargo:"508", rotulo:"508 · Auditor de Controle Interno TI"},
+  {id:"fernanda", nome:"Fernanda", cargo:"509", rotulo:"509 · Bióloga"}
+];
+const LP = ["Compreensão e interpretação de textos","Gêneros e tipos de textos","Variação linguística: diversidade de usos da língua","Discursos direto, indireto e indireto livre","Coerência e coesão textuais","Estratégias argumentativas","Processos de formação de palavras","Classes de palavras: identificação, flexão e emprego de substantivos, adjetivos, pronomes, verbos, advérbios, preposições e conjunções","Verbo: flexão, conjugação, correlação dos modos e tempos verbais e vozes","Estrutura da oração e do período: aspectos sintáticos e semânticos","Concordância verbal e nominal","Regência verbal e nominal","Uso dos pronomes relativos","Colocação dos pronomes pessoais oblíquos átonos","Emprego do sinal indicativo da crase","Usos da pontuação","Ortografia oficial","Acentuação gráfica"];
+const RL = ["Conjuntos numéricos: naturais, inteiros, racionais e reais","Operações (adição, subtração, multiplicação, divisão, potenciação, radiciação); números decimais; valor absoluto","Propriedades dos naturais; fatores primos; múltiplos e divisores; MDC e MMC","Razões e proporções; grandezas direta e inversamente proporcionais; regra de três simples e composta","Porcentagem","Grandezas e medidas: quantidade, tempo, comprimento, capacidade e massa","Equações, sistemas e função do 1º grau: resolução de problemas","Média aritmética simples e ponderada","Lógica matemática: proposições, conectivos, tabelas-verdade, negação, equivalências, implicações e quantificadores","Argumentação lógica: premissas, conclusões, inferências e validade","Diagramas lógicos","Linguagem dos conjuntos: notação, pertinência, inclusão, subconjuntos, tipos de conjuntos e operações","Sequências lógicas com números, letras, palavras e figuras","Associação lógica e problemas de verdades e mentiras","Análise combinatória: princípio fundamental da contagem, arranjos, permutações e combinações","Probabilidade em espaços amostrais finitos","Problemas de raciocínio lógico e sequencial"];
+const CGM = ["Conhecimentos gerais e atualidades: aspectos geográficos, históricos, físicos, econômicos, sociais, culturais, políticos e estatísticos de Contagem","Noções de cidadania","Símbolos municipais","Atualidades do município: economia, ecologia, história, política, meio ambiente, justiça, segurança, saúde, cultura, educação, religião, qualidade de vida, esportes, turismo, georreferenciamento, inovação tecnológica e científica","Questões da realidade de Contagem: econômicas, culturais, históricas, geográficas e socioambientais","Humanidades: movimentos artísticos, culturais e sociais do município","Lei Orgânica do Município de Contagem","Estatuto dos Servidores de Contagem, Lei Municipal nº 2.160/1990","Plano de Cargos, Carreiras e Vencimentos, Lei Complementar nº 105/2011 e atualizações"];
+const E508 = [
+  ["Auditoria e Controle Interno","normas, objetivos, controle de qualidade, ética e responsabilidade legal; auditoria interna e externa; planejamento, programas e papéis de trabalho; relatório; estratégia de auditoria, sistemas de informação e controle interno; testes substantivos, de observância e revisão analítica; procedimentos (inspeção, observação, investigação, confirmação, cálculo, analíticos); tipos (conformidade, operacional, demonstrações contábeis, sistemas financeiros, consultoria, detecção de fraude); auditoria governamental, desempenho e avaliação de programas; governança e risco, COSO, governança no setor público; amostragem estatística; métodos quantitativos (estatística descritiva, gráficos, tendência central, dispersão); métodos qualitativos (entrevista, questionário, grupo focal); uso do trabalho de outros profissionais"],
+  ["Administração Pública","formação e evolução do Estado moderno; Estado, governo e aparelho do Estado; estrutura do Estado brasileiro (república, democracia, federação); burocracia, poder, racionalidade e decisão; ética e gestão pública; política, planejamento e governo; limites da esfera pública e entidades não governamentais; coordenação intra e intergovernamental e governo-sociedade; democracia, descentralização, poder local e gestão municipal; políticas públicas (modelos, federalismo, discricionariedade, implementação, avaliação); participação social (conselhos, conferências); garantia de direitos individuais, coletivos e difusos"],
+  ["Governança de TI","governança corporativa aplicada à TI; PETI e PDTI; portfólio, programas, projetos e serviços; COBIT, ITIL e ISO/IEC 38500; indicadores e desempenho; contratos de TI, SLA e fornecedores"],
+  ["Auditoria de TI","fundamentos; auditoria baseada em riscos; planejamento; evidências e papéis de trabalho; testes de conformidade e substantivos; CAATs; auditoria de infraestrutura, redes, bancos de dados, aplicações, desenvolvimento, nuvem, segurança, continuidade e governança; relatório e monitoramento de recomendações"],
+  ["Gestão de Riscos","riscos corporativos e de TI; COSO ERM, COBIT, ISO 31000; identificação, avaliação, tratamento e monitoramento; controles internos; continuidade de negócios"],
+  ["Segurança da Informação","confidencialidade, integridade, disponibilidade, autenticidade, não repúdio; gestão de ativos, vulnerabilidades, identidades e acessos; MFA; criptografia; certificação digital e ICP-Brasil; firewall, IDS/IPS, VPN; segurança em virtualização, nuvem e mobile; hardening; incidentes e resposta; PCN, DRP, backup e recuperação"],
+  ["Privacidade e Proteção de Dados","LGPD (Lei 13.709/2018); bases legais; direitos dos titulares; agentes de tratamento e encarregado; segurança aplicada à proteção de dados; governança em privacidade; anonimização e pseudonimização; RIPD"],
+  ["Desenvolvimento de Sistemas","engenharia de software; requisitos; modelagem de processos; UML; arquitetura em camadas, microsserviços, APIs e REST; desenvolvimento seguro; CI, CD, DevOps e DevSecOps; testes; controle de versões; qualidade e manutenção"],
+  ["Banco de Dados","modelagem; relacionais e não relacionais; SQL; procedures; índices; integridade; normalização; administração, backup, recuperação e auditoria de banco"],
+  ["Infraestrutura de TI","arquitetura de computadores; Windows e Linux; virtualização; contêineres; nuvem (IaaS, PaaS, SaaS); OSI, TCP/IP, IPv4 e IPv6, DNS, DHCP, VLAN, roteamento, redes sem fio, serviços de diretório"],
+  ["Sistemas Operacionais e Administração","administração de servidores; usuários e permissões; monitoramento; automação e scripts; logs; alta disponibilidade"],
+  ["Redes de Computadores","protocolos; switches, roteadores, balanceadores; WAN, LAN, WLAN; monitoramento e diagnóstico de desempenho"],
+  ["Ciência e Análise de Dados","BI, data warehouse, data lake, ETL; mineração de dados; big data; analytics; visualização; IA e aprendizado de máquina; análise de dados como apoio à auditoria"],
+  ["Continuidade dos Serviços de TI","continuidade, disponibilidade, capacidade, mudanças, configuração e ativos de TI"],
+  ["Contratações Públicas de TI","Lei 14.133/2021; planejamento da contratação; ETP; termo de referência; gestão e fiscalização contratual; contratação de nuvem; boas práticas"],
+  ["Legislação Aplicada","CF/1988 (administração pública e controle); LAI, Lei 12.527/2011; LGPD, Lei 13.709/2018; Governo Digital, Lei 14.129/2021; Marco Civil da Internet, Lei 12.965/2014; Lei do Software, Lei 9.609/1998; crimes cibernéticos na legislação brasileira"],
+  ["Normas e Boas Práticas","COBIT, ITIL, ISO/IEC 38500; ISO/IEC 27001 e 27002; ISO/IEC 27005; ISO 31000; ISO 22301; ISO/IEC 20000; normas ABNT e internacionais aplicáveis à TI"],
+  ["Perícias e Estudos Técnicos","pareceres, laudos, inspeções, relatórios e avaliações de conformidade; diagnósticos de governança, segurança, infraestrutura e controles internos de TI"]
+];
+const E509 = [
+  ["Diversidade Biológica","sistemática e taxonomia; classificação e filogenia; evolução e organização biológica; biogeografia; etologia; fisiologia e estratégias adaptativas morfofuncionais, com ênfase em vertebrados, criptógamos e fanerógamos"],
+  ["Biologia Celular e Bioquímica","estrutura e funcionamento celular; metabolismo energético e bioquímica celular; respiração celular, fermentação e fotossíntese; regulação dos processos metabólicos"],
+  ["Ecologia","relações entre seres vivos e com o ambiente ao longo do tempo geológico; populações, comunidades e ecossistemas; fluxo de energia e ciclos biogeoquímicos; conservação e manejo de fauna e flora; ecologia da paisagem; sustentabilidade; relações entre saúde, educação e meio ambiente"],
+  ["Biologia da Conservação","conceitos, princípios, estratégias e instrumentos; conservação in situ e ex situ; estratégias globais; padrões de biodiversidade e fragmentação de habitats; causas da perda de biodiversidade, espécies invasoras e extinção; restauração ecológica; áreas prioritárias e espécies ameaçadas em Minas Gerais"],
+  ["Legislação Ambiental","Convenção sobre Diversidade Biológica (CDB); CITES; Lei 9.985/2000 (SNUC); Lei 9.795/1999 (Política Nacional de Educação Ambiental); Lei 9.605/1998 (Crimes Ambientais); Lei Complementar 140/2011; legislação vigente da Lista Nacional Oficial de Espécies da Fauna Ameaçadas de Extinção e normas correlatas"],
+  ["Licenciamento e Gestão Ambiental","licenciamento ambiental; Avaliação de Impacto Ambiental (AIA); EIA/RIMA; Resolução CONAMA 001/1986; Resolução CONAMA 237/1997; metodologias, etapas e procedimentos do licenciamento; audiências públicas; perícia ambiental; monitoramento ambiental; gestão e recuperação de áreas degradadas"],
+  ["Impactos Socioambientais","avaliação e valoração econômica de impactos; poluição da água, do ar e do solo; planejamento urbano e impactos sobre recursos naturais; recursos hídricos, minerais e energéticos; desenvolvimento sustentável, mudanças climáticas e gestão ambiental"]
+];
+const blocosEsp = (lista,p) => lista.map(([t,s],i)=>({id:`${p}-${i+1}`,t:`${i+1}. ${t}`,itens:s.split("; ")}));
+const comuns = [
+  {id:"lp",nome:"Língua Portuguesa",curto:"Português",q:10,pts:20,blocos:[{id:"lp-1",t:"Itens do edital",itens:LP}]},
+  {id:"rl",nome:"Raciocínio Lógico",curto:"Raciocínio",q:5,pts:10,blocos:[{id:"rl-1",t:"Itens do edital",itens:RL}]},
+  {id:"cgm",nome:"Conhecimentos Gerais do Município",curto:"Município",q:10,pts:10,blocos:[{id:"cgm-1",t:"Itens do edital",itens:CGM}]}
+];
+const GRADE = {
+  "508":[{id:"e508",nome:"Conhecimentos Específicos — Auditor de Controle Interno TI",curto:"Específicos",q:20,pts:60,blocos:blocosEsp(E508,"e508")},...comuns],
+  "509":[{id:"e509",nome:"Conhecimentos Específicos — Biólogo",curto:"Específicos",q:20,pts:60,blocos:blocosEsp(E509,"e509")},...comuns]
+};
+const ROT = ["Não visto","Estudando","Visto"];
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+
+let perfilId = "marco";
+try{ perfilId = localStorage.getItem("contagem26-perfil") || localStorage.getItem("perfil") || "marco"; if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+if(!PERFIS.find(p=>p.id===perfilId)) perfilId="marco";
+const estados = {};
+let filtro = "todos", busca = "";
+let db = null, uid = null, nuvem = false;
+const timers = {};
+
+const perfil = () => PERFIS.find(p=>p.id===perfilId);
+const grade = () => GRADE[perfil().cargo];
+const st = () => (estados[perfilId] ||= {});
+
+function localLer(id){ try{ return JSON.parse(localStorage.getItem("contagem26-est-"+id)||localStorage.getItem("est-"+id)||"{}"); }catch(e){ return {}; } }
+function localGravar(id){ try{ localStorage.setItem("contagem26-est-"+id, JSON.stringify(estados[id]||{})); }catch(e){} }
+for(const p of PERFIS) estados[p.id] = localLer(p.id);
+
+function contar(blocos){
+  let tot=0,v=0,e=0;
+  for(const b of blocos) b.itens.forEach((_,i)=>{ tot++; const s=st()[`${b.id}-${i+1}`]||0; if(s===2)v++; else if(s===1)e++; });
+  return {tot,v,e};
+}
+const barra = c => `<i class="v" style="width:${c.tot?c.v/c.tot*100:0}%"></i><i class="e" style="width:${c.tot?c.e/c.tot*100:0}%"></i>`;
+
+function renderPerfis(){
+  $("perfis").innerHTML = PERFIS.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===perfilId}">${esc(p.nome)} · ${esc(p.cargo)}</button>`).join("");
+  $("titulo").textContent = `Estudos Contagem 2026 · ${perfil().nome}`;
+  $("pctTxt").textContent = `do edital visto · ${perfil().rotulo}`;
+}
+function renderResumo(){
+  const g = grade();
+  const tot = contar(g.flatMap(d=>d.blocos));
+  $("pct").textContent = `${tot.tot?Math.round(tot.v/tot.tot*100):0}%`;
+  $("barGeral").innerHTML = barra(tot);
+  $("discs").innerHTML = g.map(d=>{ const c=contar(d.blocos); return `<div class="disc"><span>${esc(d.curto)} · ${d.pts} pts</span><div class="bar">${barra(c)}</div><span>${c.v}/${c.tot}</span></div>`; }).join("");
+}
+function renderTrilha(){
+  const termo = busca.trim().toLowerCase();
+  const abertos = new Set([...document.querySelectorAll("#trilha details[open]")].map(d=>d.dataset.b));
+  $("trilha").innerHTML = grade().map(d=>{
+    const blocos = d.blocos.map(b=>{
+      const itens = b.itens.map((t,i)=>({t,k:`${b.id}-${i+1}`})).filter(o=>{
+        const s=st()[o.k]||0;
+        if(filtro!=="todos" && String(s)!==filtro) return false;
+        if(termo && !o.t.toLowerCase().includes(termo) && !b.t.toLowerCase().includes(termo)) return false;
+        return true;
+      });
+      if(!itens.length) return "";
+      const c = contar([b]);
+      const aberto = abertos.has(b.id) || termo || d.blocos.length===1;
+      return `<details data-b="${b.id}"${aberto?" open":""}><summary><span class="t">${esc(b.t)}</span><span class="c">${c.v}/${c.tot} vistos</span></summary><ul class="itens">${itens.map(o=>{const s=st()[o.k]||0;return `<li><button class="st" data-k="${o.k}" data-s="${s}" aria-label="${esc(o.t)}: ${ROT[s]}">${ROT[s]}</button><span>${esc(o.t)}</span></li>`;}).join("")}</ul></details>`;
+    }).join("");
+    if(!blocos) return "";
+    return `<section class="d"><h3>${esc(d.nome)} <small>${d.q} questões · ${d.pts} pontos</small></h3>${blocos}</section>`;
+  }).join("") || `<p class="aviso">Nenhum assunto com esse filtro.</p>`;
+}
+function tudo(){ renderPerfis(); renderResumo(); renderTrilha(); }
+
+function salvar(id){
+  localGravar(id);
+  if(!nuvem) return;
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(async()=>{
+    $("sync").textContent = "Salvando…";
+    try{ await db.doc(`data/users/${uid}/${id}`).set({estados:estados[id], atualizado:Date.now(), versao:1}); $("sync").textContent = "Salvo na sua conta"; }
+    catch(e){ $("sync").textContent = "Não salvou na conta agora; ficou salvo neste aparelho"; }
+  },700);
+}
+
+document.addEventListener("click", ev=>{
+  const p = ev.target.closest("[data-p]");
+  if(p){ perfilId=p.dataset.p; try{localStorage.setItem("contagem26-perfil",perfilId);}catch(e){} tudo(); return; }
+  const b = ev.target.closest(".st");
+  if(b){
+    const k=b.dataset.k; const s=((st()[k]||0)+1)%3;
+    if(s) st()[k]=s; else delete st()[k];
+    b.dataset.s=s; b.textContent=ROT[s]; b.setAttribute("aria-label",b.nextElementSibling.textContent+": "+ROT[s]);
+    const det=b.closest("details"); const bl=grade().flatMap(d=>d.blocos).find(x=>x.id===det.dataset.b); const c=contar([bl]);
+    det.querySelector(".c").textContent=`${c.v}/${c.tot} vistos`;
+    renderResumo(); salvar(perfilId); return;
+  }
+  const f = ev.target.closest("[data-f]");
+  if(f){ filtro=f.dataset.f; document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===f)); renderTrilha(); return; }
+  const t = ev.target.closest("[role=tab]");
+  if(t){ document.querySelectorAll("[role=tab]").forEach(x=>{x.setAttribute("aria-selected",x===t); $("v-"+x.dataset.v).hidden = x!==t;}); }
+});
+$("busca").addEventListener("input", e=>{ busca=e.target.value; renderTrilha(); });
+
+function pacote(){ return JSON.stringify({app:"estudos-contagem-2026",versao:1,perfil:perfilId,cargo:perfil().cargo,exportado:new Date().toISOString(),estados:st()},null,2); }
+$("btnCopiar").addEventListener("click", ()=>{
+  const txt = pacote();
+  navigator.clipboard.writeText(txt).then(()=>{$("expSt").textContent="Backup copiado. Cole num arquivo de texto e guarde.";}).catch(()=>{ $("impTxt").value=txt; $("expSt").textContent="Não deu para copiar direto; o backup foi colocado na caixa de importar, abaixo, para você copiar."; });
+});
+function importar(txt){
+  try{
+    const o = JSON.parse(txt);
+    if(o.app!=="estudos-contagem-2026" || typeof o.estados!=="object") throw 0;
+    if(o.cargo!==perfil().cargo){ $("impSt").textContent=`Esse backup é do cargo ${o.cargo} e o perfil aberto é do ${perfil().cargo}. Troque de perfil e importe de novo.`; return; }
+    const limpo={};
+    for(const [k,v] of Object.entries(o.estados)) if(/^[a-z0-9-]+$/.test(k) && (v===1||v===2)) limpo[k]=v;
+    estados[perfilId]=limpo; salvar(perfilId); tudo();
+    $("impSt").textContent=`Importado: ${Object.keys(limpo).length} assuntos marcados.`;
+  }catch(e){ $("impSt").textContent="Esse texto não é um backup desta plataforma."; }
+}
+$("btnImp").addEventListener("click", ()=>importar($("impTxt").value));
+$("impFile").addEventListener("change", e=>{ const f=e.target.files[0]; if(f) f.text().then(importar); });
+
+let pdfTexto = "";
+function carregarScript(src){ return new Promise((ok,erro)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=erro; document.body.appendChild(s); }); }
+$("pdfIn").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  $("pdfSt").textContent="Abrindo o leitor de PDF…";
+  try{
+    if(!window.pdfjsLib){
+      await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js");
+      await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+    }
+    const doc = await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+    const partes=[];
+    for(let n=1;n<=doc.numPages;n++){
+      $("pdfSt").textContent=`Lendo página ${n} de ${doc.numPages}…`;
+      const pg=await doc.getPage(n); const c=await pg.getTextContent();
+      let linha="",linhas=[],y=null;
+      for(const it of c.items){ const yy=Math.round(it.transform[5]); if(y!==null && yy!==y){ linhas.push(linha); linha=""; } linha+=it.str; y=yy; if(it.hasEOL){ linhas.push(linha); linha=""; y=null; } }
+      if(linha) linhas.push(linha);
+      partes.push(`— Página ${n} —\n`+linhas.map(l=>l.trim()).filter(Boolean).join("\n"));
+    }
+    pdfTexto = partes.join("\n\n");
+    $("pdfSt").textContent=`${f.name}: ${doc.numPages} páginas lidas.`;
+    $("pdfBuscaBox").hidden=false; $("pdfTxt").hidden=false; mostrarPdf();
+  }catch(err){ $("pdfSt").textContent="Não consegui ler esse PDF aqui. Confira se é o Anexo IV baixado do site do IBGP."; }
+});
+function mostrarPdf(){
+  const t=$("pdfBusca").value.trim();
+  if(!t){ $("pdfTxt").textContent=pdfTexto; return; }
+  const re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  $("pdfTxt").innerHTML=esc(pdfTexto).replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),m=>`<mark>${m}</mark>`);
+  const m=$("pdfTxt").querySelector("mark"); if(m) m.scrollIntoView({block:"center"});
+}
+$("pdfBusca").addEventListener("input", mostrarPdf);
+
+tudo();
+$("sync").textContent = "Salvo neste aparelho";
+const local = typeof window.claude === "undefined";
+function baixarLocal(){
+  const url = URL.createObjectURL(new Blob([pacote()],{type:"application/json"}));
+  const a = document.createElement("a"); a.href=url; a.download=`backup-${perfilId}-${new Date().toLocaleDateString("pt-BR").split("/").reverse().join("-")}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $("expSt").textContent="Backup baixado.";
+}
+if(local){
+  $("btnBaixar").hidden=false; $("btnBaixar").addEventListener("click", baixarLocal);
+  $("bkInfo").textContent="Nesta versão local, o progresso fica salvo só neste navegador. Limpar os dados do navegador apaga tudo, então baixe um backup de cada perfil uma vez por semana.";
+}
+
+if(!local) (async()=>{
+  const timeout = setTimeout(()=>{ if(!nuvem) $("sync").textContent="Sem conexão com a conta; salvando neste aparelho"; },10000);
+  try{
+    const [d,u] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const dl = await claude.use("downloads");
+    if(dl){ $("btnBaixar").hidden=false; $("btnBaixar").addEventListener("click", ()=>{ dl.save({filename:`backup-${perfilId}-${new Date().toLocaleDateString("pt-BR").split("/").reverse().join("-")}.json`, data:pacote()}).then(()=>{$("expSt").textContent="Backup salvo.";}).catch(()=>{$("expSt").textContent="O download não foi feito. Use Copiar backup.";}); }); }
+    if(!d || !u){ clearTimeout(timeout); $("sync").textContent="Salvando neste aparelho"; return; }
+    uid = await u.id();
+    if(!uid) throw 0;
+    db = d;
+    for(const p of PERFIS){
+      const snap = await db.doc(`data/users/${uid}/${p.id}`).get();
+      if(snap.exists){ const v=snap.data(); if(v && v.estados && typeof v.estados==="object"){ estados[p.id]={...v.estados}; localGravar(p.id); } }
+      else if(!snap.metadata?.fromCache && Object.keys(estados[p.id]||{}).length){ nuvem=true; salvar(p.id); }
+    }
+    nuvem = true; clearTimeout(timeout);
+    $("sync").textContent = "Salvo na sua conta"; tudo();
+  }catch(e){ clearTimeout(timeout); $("sync").textContent = "Salvando neste aparelho"; }
+})();
+}
+</script>
+</body>
+</html>
