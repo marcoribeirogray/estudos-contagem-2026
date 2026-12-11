@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffd84a">
 <link rel="apple-touch-icon" href="icone.png">
 <title>Estudos Contagem 2026</title>
-<meta name="claude:search" content="Plataforma de estudos para o concurso da Prefeitura de Contagem 2026, banca IBGP. Cada candidato tem seu perfil e marca os assuntos do edital como não visto, estudando ou visto, com progresso por disciplina e a data da prova. Tem treino diário com meta de questões e acompanhamento por dia, questões próprias por matéria com explicação e questões de provas anteriores do IBGP importadas em PDF e conferidas pelo gabarito oficial, a estrutura da prova, backup em arquivo e conferência com o PDF oficial do conteúdo programático. Parece um painel de trilha de estudos ou checklist de edital.">
+<meta name="claude:search" content="Plataforma de estudos para o concurso da Prefeitura de Contagem 2026, banca IBGP. Cada candidato tem seu perfil e marca os assuntos do edital como não visto, estudando ou visto, com progresso por disciplina e a data da prova. A tela inicial é o estudo do dia: primeiro um resumo dos assuntos que caem nas questões de hoje, depois o treino diário com meta e acompanhamento por dia, com questões próprias por matéria com explicação e questões de provas anteriores do IBGP importadas em PDF e conferidas pelo gabarito oficial, a estrutura da prova, backup em arquivo e conferência com o PDF oficial do conteúdo programático. Parece um app de estudo diário com resumo e questões.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +81,18 @@ footer{max-width:1240px;margin:40px auto 24px;padding:0 16px;font-size:13px;colo
 select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);max-width:100%}
 .linha{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
 button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dprova{margin:4px 0 0;color:var(--slate);font-size:14px}
+.hoje{border:2px solid var(--y);border-radius:14px}
+.hoje h2{margin:0 0 6px}
+.passo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:14px 0 8px}
+.passo button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;font-size:17px}
+.passo button b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--yink);flex:none}
+.mais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.mais button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}
+.mais button span{font-weight:400;font-size:14px;color:var(--slate)}
+.voltar{margin-top:16px}
+details.rs ul{margin:0;padding:0 16px 12px 34px}
+details.rs li{margin:6px 0}
 .res.ok{color:var(--ok)}.res.no{color:light-dark(#b42318,#f07070)}
 input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);width:100%}
 .passos{padding-inline-start:1.3em}
@@ -95,23 +107,28 @@ input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px
   <div class="perfis" id="perfis" role="group" aria-label="Candidato"></div>
 </header>
 <main>
-  <div class="hero">
-    <div class="slab"><p>Dia da prova</p><b class="data">24/01/2027</b><p>Domingo, das 14h45 às 18h45. Portões das 13h30 às 14h30.</p></div>
+  <p class="dprova">Prova: domingo, 24/01/2027, das 14h45 às 18h45. Portões das 13h30 às 14h30.</p>
+  <div id="v-hoje">
+    <div id="hjPainel"></div>
+    <div id="hjResumo" hidden></div>
+    <div class="card" id="trJogo" hidden></div>
+    <h2>Mais</h2>
+    <div class="mais">
+      <button data-ir="trilha"><b>Trilha do edital</b><span>Marcar os assuntos estudados</span></button>
+      <button data-ir="desemp"><b>Meu desempenho</b><span>Acertos por matéria e treino por filtro</span></button>
+      <button data-ir="provas"><b>Provas anteriores</b><span>Importar PDF do IBGP com gabarito</span></button>
+      <button data-ir="prova"><b>Como é a prova</b><span>Pontos, discursiva e edital oficial</span></button>
+      <button data-ir="backup"><b>Backup</b><span>Levar os dados para outro aparelho</span></button>
+    </div>
+  </div>
+  <div id="v-trilha" hidden>
+    <button class="voltar" data-ir="hoje">← Voltar ao estudo de hoje</button>
+    <h2>Trilha do edital</h2>
     <div class="resumo">
       <div class="top"><strong id="pct">0%</strong><span id="pctTxt">do edital visto</span><span class="sync" id="sync">Carregando…</span></div>
       <div class="bar" id="barGeral"></div>
       <div id="discs"></div>
     </div>
-  </div>
-  <nav role="tablist">
-    <button role="tab" id="tab-trilha" aria-selected="true" data-v="trilha">Trilha do edital</button>
-    <button role="tab" id="tab-treino" aria-selected="false" data-v="treino">Treinar questões</button>
-    <button role="tab" id="tab-prova" aria-selected="false" data-v="prova">Como é a prova</button>
-    <button role="tab" id="tab-pdf" aria-selected="false" data-v="pdf">Conferir com o PDF</button>
-    <button role="tab" id="tab-backup" aria-selected="false" data-v="backup">Backup</button>
-  </nav>
-
-  <div id="v-trilha">
     <div class="filtro">
       <input id="busca" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto">
       <div class="perfis" role="group" aria-label="Filtro" id="filtros">
@@ -121,11 +138,12 @@ input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px
         <button data-f="2" aria-pressed="false">Vistos</button>
       </div>
     </div>
-    <p class="aviso">Toque no estado de um assunto para mudar: não visto, estudando, visto. Texto organizado a partir do Anexo IV da Retificação 03, validado em 11/12/2026. Em caso de dúvida, vale o PDF oficial (aba Conferir com o PDF).</p>
+    <p class="aviso">Toque no estado de um assunto para mudar: não visto, estudando, visto. Texto organizado a partir do Anexo IV da Retificação 03, validado em 11/12/2026. Em caso de dúvida, vale o PDF oficial (em Como é a prova).</p>
     <div id="trilha"></div>
   </div>
 
   <div id="v-prova" hidden>
+    <button class="voltar" data-ir="hoje">← Voltar ao estudo de hoje</button>
     <h2>Prova objetiva: 45 questões, 100 pontos</h2>
     <table class="stack"><thead><tr><th>Conteúdo</th><th>Questões</th><th>Pontos cada</th><th>Total</th></tr></thead><tbody>
       <tr><td>Conhecimentos Específicos</td><td>20</td><td>3</td><td>60</td></tr>
@@ -153,13 +171,27 @@ input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px
       <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/24133/?file=site/anexos/739/MATERIAL%20DE%20ESTUDO.pdf">Material de estudo oficial de Conhecimentos Gerais do Município</a></li>
       <li><a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/23767/?file=site/anexos/739/00%20-%20EDITAL%2001-2026%20-%20CONTAGEM_Retif%203.pdf">Edital 01/2026 consolidado</a></li>
     </ul>
+    <h2>Conferir com o PDF oficial</h2>
+    <p>Baixe o <a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/25264/?file=site/anexos/739/04%20-%20ANEXO%20IV%20-%20CONTEUDOS%20PROGRAMAT_Retif%203.pdf">Anexo IV oficial</a> e escolha o arquivo aqui. O texto aparece abaixo, letra por letra, para comparar com a trilha. O arquivo é lido só neste aparelho e não é enviado para lugar nenhum.</p>
+    <div class="card">
+      <input type="file" id="pdfIn" accept="application/pdf" aria-label="Escolher o PDF do Anexo IV">
+      <p class="sync" id="pdfSt"></p>
+      <div class="filtro" id="pdfBuscaBox" hidden><input id="pdfBusca" type="search" placeholder="Buscar no PDF, ex.: 508 ou LGPD" aria-label="Buscar no PDF"></div>
+      <div class="pdftxt" id="pdfTxt" hidden></div>
+    </div>
   </div>
 
-  <div id="v-treino" hidden>
-    <h2>Treinar com provas do IBGP</h2>
-    <p class="aviso">As questões vêm só das provas oficiais que você importa aqui, com o gabarito oficial. Nada é inventado. Fica tudo salvo neste aparelho, no perfil aberto.</p>
-    <div id="trPainel"></div>
-    <div class="card" id="trJogo" hidden></div>
+  <div id="v-desemp" hidden>
+    <button class="voltar" data-ir="hoje">← Voltar ao estudo de hoje</button>
+    <h2>Meu desempenho</h2>
+    <div id="dsPainel"></div>
+  </div>
+
+  <div id="v-provas" hidden>
+    <button class="voltar" data-ir="hoje">← Voltar ao estudo de hoje</button>
+    <h2>Provas anteriores do IBGP</h2>
+    <p class="aviso">As questões vêm das provas oficiais que você importa aqui, com o gabarito oficial. Fica tudo salvo neste aparelho, no perfil aberto.</p>
+    <div id="pvLista"></div>
     <div class="card">
       <h3>Importar uma prova</h3>
       <ol class="passos">
@@ -174,18 +206,8 @@ input[type=text]{min-height:44px;border:1px solid var(--line);border-radius:10px
     </div>
   </div>
 
-  <div id="v-pdf" hidden>
-    <h2>Conferir com o PDF oficial</h2>
-    <p>Baixe o <a href="https://novo.ibgpconcursos.com.br/rest/concurso/download/edital/25264/?file=site/anexos/739/04%20-%20ANEXO%20IV%20-%20CONTEUDOS%20PROGRAMAT_Retif%203.pdf">Anexo IV oficial</a> e escolha o arquivo aqui. O texto aparece abaixo, letra por letra, para comparar com a trilha. O arquivo é lido só neste aparelho e não é enviado para lugar nenhum.</p>
-    <div class="card">
-      <input type="file" id="pdfIn" accept="application/pdf" aria-label="Escolher o PDF do Anexo IV">
-      <p class="sync" id="pdfSt"></p>
-      <div class="filtro" id="pdfBuscaBox" hidden><input id="pdfBusca" type="search" placeholder="Buscar no PDF, ex.: 508 ou LGPD" aria-label="Buscar no PDF"></div>
-      <div class="pdftxt" id="pdfTxt" hidden></div>
-    </div>
-  </div>
-
   <div id="v-backup" hidden>
+    <button class="voltar" data-ir="hoje">← Voltar ao estudo de hoje</button>
     <h2>Backup do perfil</h2>
     <p id="bkInfo">O progresso fica salvo na sua conta. O backup é uma cópia extra, em arquivo, de um perfil por vez.</p>
     <div class="card">
@@ -312,7 +334,9 @@ function renderTrilha(){
     return `<section class="d"><h3>${esc(d.nome)} <small>${d.q} questões · ${d.pts} pontos</small></h3>${blocos}</section>`;
   }).join("") || `<p class="aviso">Nenhum assunto com esse filtro.</p>`;
 }
-function tudo(){ renderPerfis(); renderResumo(); renderTrilha(); sessao=null; rascunho=null; $("trJogo").hidden=true; renderRev(); renderTreino(); }
+const VIEWS=["hoje","trilha","desemp","provas","prova","backup"];
+function ir(v){ VIEWS.forEach(x=>{ $("v-"+x).hidden=x!==v; }); window.scrollTo(0,0); }
+function tudo(){ renderPerfis(); renderResumo(); renderTrilha(); sessao=null; rascunho=null; $("trJogo").hidden=true; $("hjResumo").hidden=true; renderRev(); renderTreino(); }
 
 function salvar(id){
   localGravar(id);
@@ -339,8 +363,8 @@ document.addEventListener("click", ev=>{
   }
   const f = ev.target.closest("[data-f]");
   if(f){ filtro=f.dataset.f; document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===f)); renderTrilha(); return; }
-  const t = ev.target.closest("[role=tab]");
-  if(t){ document.querySelectorAll("[role=tab]").forEach(x=>{x.setAttribute("aria-selected",x===t); $("v-"+x.dataset.v).hidden = x!==t;}); }
+  const t = ev.target.closest("[data-ir]");
+  if(t) ir(t.dataset.ir);
 });
 $("busca").addEventListener("input", e=>{ busca=e.target.value; renderTrilha(); });
 
@@ -521,6 +545,192 @@ const RECOM={
   ]}
 };
 
+const RESUMOS={
+"Língua Portuguesa":[
+"Crase: é a junção de a + a. Usa antes de palavra feminina que aceita artigo e com horas exatas (às 14h45). Não usa antes de palavra masculina, verbo, pronome pessoal (ele) nem pronomes como esta e essa.",
+"Concordância: o verbo concorda com o sujeito, mesmo quando ele vem depois (Faltam três semanas). Haver no sentido de existir e fazer indicando tempo ficam no singular (Havia muitos; Faz dois anos). Com se apassivador, o verbo concorda com o sujeito (Alugam-se salas).",
+"Regência: assistir no sentido de ver pede a preposição a (assistiu ao depoimento); obedecer também (obedecer ao regulamento). Preferir não aceita mais nem do que: prefere-se uma coisa a outra. Namorar não pede com.",
+"Acentuação pelo Acordo Ortográfico: paroxítonas com ditongo aberto éi e ói perdem o acento (ideia, assembleia, heroico). Oxítonas e monossílabos mantêm (papéis, herói, dói).",
+"Colocação pronominal: palavras de negação, pronomes interrogativos, advérbios e conjunções subordinativas puxam o pronome para antes do verbo (Quem te contou?). Na norma-padrão não se começa a frase com pronome oblíquo.",
+"Pontuação: a vírgula separa o aposto explicativo (Contagem, cidade da Região Metropolitana, realizará...). Não se separa o sujeito do verbo com vírgula.",
+"Sentido das conjunções: mas, porém, contudo, entretanto = oposição; portanto, logo = conclusão; pois, porque = explicação ou causa; embora = concessão.",
+"Sentido das palavras: ratificar = confirmar; retificar = corrigir. Confusões parecidas: descrição e discrição, eminente e iminente."
+],
+"Raciocínio Lógico":[
+"Negação de Todos são A: Algum não é A. Negação de Algum é A: Nenhum é A.",
+"Leis de De Morgan: a negação de (p e q) é (não p ou não q); a negação de (p ou q) é (não p e não q).",
+"Condicional se p, então q equivale a se não q, então não p (contrapositiva) e a não p ou q. A negação de se p, então q é p e não q.",
+"Tabela-verdade: com n proposições simples são 2 elevado a n linhas (4 proposições = 16 linhas).",
+"Porcentagens seguidas multiplicam: aumento de 10% e depois desconto de 10% = 1,10 × 0,90 = 0,99 do valor (perde 1%).",
+"Progressões: na PG, termo = primeiro × razão elevada a (n − 1); na PA, termo = primeiro + (n − 1) × razão.",
+"Regra de três composta: com grandezas diretamente proporcionais, multiplique as razões. Ex.: 3 servidores em 4 dias fazem 120; 5 servidores em 6 dias fazem 120 × 5/3 × 6/4 = 300.",
+"Conjuntos: total da união = A + B − interseção. Lembre de descontar quem não está em nenhum dos dois."
+],
+"Auditoria e Controle Interno":[
+"Testes de controle (de observância) verificam se o controle interno funciona. Testes substantivos verificam se transações e saldos estão corretos.",
+"Evidência obtida de terceiros independentes, como a confirmação externa (circularização), é mais confiável do que a produzida dentro da entidade.",
+"COSO 2013 tem 5 componentes: ambiente de controle, avaliação de riscos, atividades de controle, informação e comunicação, e atividades de monitoramento.",
+"Modelo das Três Linhas (IIA): 1ª linha é a gestão que opera e controla; 2ª linha apoia com riscos e conformidade; 3ª linha é a auditoria interna, com avaliação e assessoria independentes e objetivas.",
+"Técnicas de auditoria assistidas por computador (CAATs) permitem analisar 100% da população de transações em busca de exceções, em vez de uma amostra.",
+"Papéis de trabalho registram o planejamento, os testes e as evidências, e sustentam as conclusões do relatório.",
+"Auditoria interna é da própria organização, independente das áreas auditadas. No setor público, o controle externo é do Legislativo com o Tribunal de Contas."
+],
+"Governança de TI":[
+"Governança dirige e acompanha; gestão planeja e executa. São papéis diferentes.",
+"ISO/IEC 38500: o modelo de governança é avaliar, dirigir e monitorar, com 6 princípios: responsabilidade, estratégia, aquisição, desempenho, conformidade e comportamento humano.",
+"COBIT 2019: o domínio de governança é o EDM (Avaliar, Direcionar e Monitorar). Os domínios de gestão são APO, BAI, DSS e MEA.",
+"ITIL 4: o centro é o Sistema de Valor de Serviço (SVS), com cadeia de valor, práticas, princípios orientadores, governança e melhoria contínua.",
+"PETI é o plano estratégico de TI. PDTI é o plano diretor, que faz o diagnóstico e planeja as ações e os recursos de TI do órgão.",
+"SLA (acordo de nível de serviço) fixa metas do serviço medidas por indicadores, e é base para fiscalizar contratos de TI."
+],
+"Segurança da Informação":[
+"Pilares: confidencialidade (só quem pode acessa), integridade (sem alteração indevida) e disponibilidade (acessível quando preciso). Somam-se autenticidade e não repúdio.",
+"Criptografia simétrica usa a mesma chave para cifrar e decifrar (ex.: AES). Assimétrica usa par de chaves: para mandar sigilo a Maria, cifra-se com a chave pública de Maria, e só a privada dela abre.",
+"Assinatura digital usa a chave privada do remetente sobre o hash da mensagem e garante autenticidade, integridade e não repúdio. Ela sozinha não garante sigilo.",
+"Hash (ex.: SHA-256) gera um resumo de tamanho fixo, de mão única, usado para verificar a integridade dos dados.",
+"MFA exige fatores de tipos diferentes: algo que você sabe (senha), tem (celular, token) ou é (biometria). Senha e PIN juntos ainda são um fator só.",
+"Backup completo copia tudo. Incremental copia o que mudou desde o último backup de qualquer tipo. Diferencial copia o que mudou desde o último completo, e a restauração usa o último completo mais o último diferencial.",
+"Injeção de SQL se evita com consultas parametrizadas (prepared statements), além de validar a entrada e dar o menor privilégio ao usuário do banco."
+],
+"Privacidade e Proteção de Dados":[
+"Dado pessoal identifica ou torna identificável uma pessoa natural. Dado sensível: origem racial ou étnica, religião, opinião política, filiação sindical, saúde, vida sexual, dado genético ou biométrico.",
+"Controlador é quem toma as decisões sobre o tratamento. Operador trata os dados em nome do controlador.",
+"Encarregado é o canal de comunicação entre o controlador, os titulares e a ANPD.",
+"O tratamento precisa de uma base legal (art. 7º), como consentimento, cumprimento de obrigação legal, execução de políticas públicas, contrato ou legítimo interesse.",
+"Direitos do titular (art. 18) são pedidos ao controlador: confirmação, acesso, correção, anonimização, portabilidade, eliminação e revogação do consentimento.",
+"Anonimização tira a possibilidade de identificar a pessoa. Pseudonimização só separa a identificação, que pode ser refeita com uma informação guardada à parte.",
+"RIPD (relatório de impacto à proteção de dados) documenta os riscos do tratamento e as medidas para reduzi-los."
+],
+"Legislação Aplicada":[
+"Princípios do art. 37 da CF: legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE).",
+"Art. 31 da CF: o Município é fiscalizado pelo Poder Legislativo Municipal, com controle externo, e pelos sistemas de controle interno do Executivo.",
+"Art. 74, §1º, da CF: quem faz o controle interno e souber de irregularidade deve dar ciência ao Tribunal de Contas, sob pena de responsabilidade solidária.",
+"LAI (Lei 12.527/2011): se o acesso não for imediato, a resposta sai em até 20 dias, prorrogáveis por mais 10 com justificativa. Sigilo: ultrassecreta 25 anos, secreta 15, reservada 5.",
+"Marco Civil da Internet (Lei 12.965/2014): o provedor de conexão guarda os registros de conexão por 1 ano; o provedor de aplicação guarda os registros de acesso por 6 meses.",
+"Outras leis do edital: Governo Digital (Lei 14.129/2021), Lei do Software (Lei 9.609/1998) e LGPD (Lei 13.709/2018)."
+],
+"Contratações Públicas de TI":[
+"Lei 14.133/2021 tem 5 modalidades: pregão, concorrência, concurso, leilão e diálogo competitivo. Convite e tomada de preços deixaram de existir.",
+"Fase preparatória: o estudo técnico preliminar (ETP) mostra a necessidade e a melhor solução; o termo de referência descreve o objeto para bens e serviços.",
+"Pregão é para bens e serviços comuns, com critério de menor preço ou maior desconto.",
+"Na execução, o gestor e o fiscal do contrato acompanham a entrega, medem pelos níveis de serviço e registram as ocorrências."
+],
+"Administração Pública":[
+"Desconcentração distribui tarefas dentro da mesma pessoa jurídica, criando órgãos com hierarquia.",
+"Descentralização passa a atividade para outra pessoa jurídica. Por outorga (por serviços), a lei cria a entidade e transfere titularidade e execução, como nas autarquias. Por delegação (colaboração), passa só a execução, por contrato ou ato, como na concessão.",
+"Administração indireta: autarquias, fundações públicas, empresas públicas e sociedades de economia mista.",
+"Modelos de administração: patrimonialista (público e privado misturados), burocrático (Weber: impessoalidade, hierarquia, mérito) e gerencial (foco em resultado e eficiência)."
+],
+"Redes de Computadores":[
+"Modelo OSI tem 7 camadas: física, enlace, rede, transporte, sessão, apresentação e aplicação.",
+"IP e roteador ficam na camada de rede; switch na de enlace; TCP e UDP na de transporte.",
+"DHCP distribui endereços IP automaticamente. DNS traduz nomes em endereços IP.",
+"Portas padrão: HTTP 80, HTTPS 443, SSH 22, DNS 53.",
+"Sub-rede: endereços = 2 elevado a (32 − prefixo); hosts úteis = esse total menos 2. Ex.: /26 tem 64 endereços e 62 hosts.",
+"TCP é orientado a conexão e confiável. UDP é mais leve e não garante entrega. IPv4 tem 32 bits; IPv6 tem 128 bits."
+],
+"Banco de Dados":[
+"WHERE filtra linhas antes do agrupamento. HAVING filtra grupos depois do GROUP BY.",
+"Normalização: 1FN tem valores atômicos; 2FN não tem dependência parcial da chave primária; 3FN não tem dependência transitiva.",
+"Chave primária identifica cada linha. Chave estrangeira garante a integridade referencial entre tabelas.",
+"Transações seguem ACID: atomicidade, consistência, isolamento e durabilidade.",
+"Índice acelera consultas, mas deixa a escrita mais pesada. NoSQL inclui bancos de documentos, chave-valor, colunares e de grafos."
+],
+"Infraestrutura de TI":[
+"IaaS entrega máquinas e rede (você cuida do sistema); PaaS entrega a plataforma (você cuida do código); SaaS entrega o software pronto, como e-mail na web.",
+"Contêineres compartilham o kernel do sistema do hospedeiro e são mais leves. Máquinas virtuais têm sistema operacional próprio sobre um hipervisor.",
+"Hipervisor tipo 1 roda direto no hardware; tipo 2 roda sobre um sistema operacional.",
+"No Linux, as permissões rwx valem para dono, grupo e outros (chmod 755 = rwx para o dono, r-x para os demais)."
+],
+"Normas e Boas Práticas":[
+"ISO/IEC 27001 traz os requisitos do sistema de gestão de segurança da informação (SGSI) e é a norma certificável.",
+"ISO/IEC 27002 é o guia de controles de segurança. ISO/IEC 27005 trata da gestão de riscos de segurança da informação.",
+"ISO 31000 dá diretrizes de gestão de riscos para qualquer organização.",
+"ISO 22301 trata do sistema de gestão de continuidade de negócios. ISO/IEC 20000 trata da gestão de serviços de TI. ISO/IEC 38500 trata da governança de TI."
+],
+"Gestão de Riscos":[
+"ISO 31000: o processo de avaliação de riscos tem três etapas: identificação, análise e avaliação. Depois vêm tratamento, monitoramento e registro.",
+"Risco é o efeito da incerteza nos objetivos. O nível costuma ser medido por probabilidade e impacto.",
+"Respostas ao risco: evitar, reduzir, compartilhar (transferir) ou aceitar.",
+"Risco inerente é o que existe antes dos controles; risco residual é o que sobra depois deles.",
+"COSO ERM liga a gestão de riscos à estratégia e ao desempenho da organização."
+],
+"Continuidade dos Serviços de TI":[
+"RPO é a perda máxima de dados tolerável, medida em tempo. RTO é o tempo máximo para o serviço voltar.",
+"A análise de impacto no negócio (BIA) define os processos críticos e os valores de RTO e RPO.",
+"Plano de continuidade e plano de recuperação de desastres precisam de testes periódicos.",
+"Na ITIL, ligam-se ao tema a gestão de mudanças, de configuração, de capacidade e de disponibilidade."
+],
+"Ciência e Análise de Dados":[
+"ETL é extrair, transformar e carregar os dados, em geral para um data warehouse.",
+"Data warehouse guarda dados integrados, históricos e organizados para análise. Data lake guarda dados brutos de qualquer formato.",
+"Mineração de dados: classificação, agrupamento, associação e detecção de anomalias.",
+"Aprendizado supervisionado usa exemplos com resposta conhecida; não supervisionado busca padrões sem resposta conhecida.",
+"Na auditoria, a análise de dados permite cruzar bases e testar a população inteira."
+],
+"Desenvolvimento de Sistemas":[
+"Integração contínua (CI) junta o código no repositório várias vezes por dia, com build e testes automáticos. Entrega contínua (CD) deixa cada versão pronta para publicar.",
+"DevSecOps leva a segurança para o começo do ciclo de desenvolvimento.",
+"Scrum trabalha em sprints, com product owner, scrum master e time de desenvolvimento.",
+"APIs REST usam recursos por URL, métodos HTTP (GET, POST, PUT, DELETE) e não guardam estado entre chamadas.",
+"Níveis de teste: unitário, integração, sistema e aceitação. Teste de regressão confere se o que funcionava continua funcionando."
+],
+"Biologia Celular e Bioquímica":[
+"Mitocôndria faz a respiração celular aeróbica e produz a maior parte do ATP. Cloroplasto faz a fotossíntese.",
+"Respiração aeróbica: glicólise no citosol, ciclo de Krebs na matriz mitocondrial e cadeia respiratória nas cristas.",
+"Fermentação alcoólica transforma glicose em etanol e CO2, com saldo de 2 ATP. A fermentação lática gera ácido lático, também com 2 ATP.",
+"Fotossíntese, fase clara (tilacoides): fotólise da água, liberação de O2 e produção de ATP e NADPH. Fase química (estroma): ciclo de Calvin fixa o CO2.",
+"Transporte passivo (difusão, osmose) não gasta energia. Transporte ativo, como a bomba de sódio e potássio, gasta ATP.",
+"Enzimas são catalisadores, em geral proteínas, sensíveis à temperatura e ao pH."
+],
+"Ecologia":[
+"A energia flui num só sentido e diminui a cada nível trófico. A matéria circula pelos ciclos biogeoquímicos.",
+"Relações: mutualismo (micorriza = fungo + raiz; líquen), comensalismo, parasitismo, predação e competição.",
+"Sucessão primária começa em área sem solo, como rocha nua, com espécies pioneiras como liquens. A secundária ocorre onde havia comunidade que foi perturbada.",
+"Ciclo do nitrogênio: fixação biológica por bactérias (ex.: Rhizobium nas leguminosas), nitrificação e desnitrificação.",
+"Eutrofização: excesso de nutrientes (nitrogênio e fósforo), proliferação de algas, queda do oxigênio e morte de peixes.",
+"Biomagnificação: substâncias que não se degradam, como mercúrio e DDT, aumentam de concentração nos níveis tróficos mais altos.",
+"Capacidade de suporte (K) é o tamanho máximo que o ambiente sustenta; o crescimento logístico forma uma curva em S."
+],
+"Diversidade Biológica":[
+"Hierarquia de classificação: reino, filo, classe, ordem, família, gênero, espécie.",
+"Nome científico é binomial: gênero com maiúscula e epíteto com minúscula, em itálico (Panthera onca).",
+"As fontes de variabilidade genética são mutação e recombinação gênica; a seleção natural age sobre essa variação.",
+"Especiação alopátrica ocorre quando uma barreira geográfica separa populações. Na simpátrica não há barreira geográfica.",
+"Mamíferos têm pelos e glândulas mamárias; aves têm penas; répteis têm ovo amniótico e pele com escamas.",
+"Plantas: briófitas sem vasos; pteridófitas com vasos e sem sementes; gimnospermas com sementes nuas; angiospermas com flores e frutos.",
+"Etologia: imprinting (estampagem) é um aprendizado num período crítico logo após o nascimento."
+],
+"Biologia da Conservação":[
+"Conservação in situ é no próprio habitat, como nas unidades de conservação. Ex situ é fora dele: zoológicos, jardins botânicos e bancos de germoplasma.",
+"Efeito de borda: mudanças de luz, temperatura, umidade e vento perto do limite de um fragmento de vegetação.",
+"Minas Gerais tem três biomas: Cerrado, Mata Atlântica e Caatinga.",
+"Principais causas de perda de biodiversidade: perda e fragmentação de habitat, espécies invasoras, exploração excessiva, poluição e mudanças climáticas.",
+"Corredores ecológicos ligam fragmentos e mantêm o fluxo gênico entre populações."
+],
+"Legislação Ambiental":[
+"SNUC (Lei 9.985/2000) tem dois grupos de unidades: Proteção Integral e Uso Sustentável.",
+"Proteção Integral: Estação Ecológica, Reserva Biológica, Parque Nacional, Monumento Natural e Refúgio de Vida Silvestre. O Parque Nacional permite visitação pública e pesquisa.",
+"Uso Sustentável inclui APA, Floresta Nacional, Reserva Extrativista, Reserva de Desenvolvimento Sustentável e RPPN.",
+"Lei 9.605/1998 trata das sanções penais e administrativas de condutas e atividades lesivas ao meio ambiente.",
+"Lei 9.795/1999: a educação ambiental é prática integrada, contínua e permanente, e não deve ser disciplina específica no ensino formal.",
+"CITES controla o comércio internacional de espécies ameaçadas da fauna e da flora. A CDB tem três objetivos: conservar a biodiversidade, usar seus componentes de forma sustentável e repartir de forma justa os benefícios dos recursos genéticos.",
+"LC 140/2011 organiza a cooperação entre União, estados e municípios no licenciamento e na fiscalização ambiental."
+],
+"Licenciamento e Gestão Ambiental":[
+"CONAMA 237/1997 tem três licenças: Prévia (aprova localização e concepção), de Instalação (autoriza a obra) e de Operação (autoriza o funcionamento).",
+"Prazos: Licença Prévia até 5 anos; Licença de Instalação até 6 anos; Licença de Operação de 4 a 10 anos.",
+"CONAMA 001/1986 exige EIA/RIMA para atividades com significativo impacto. O RIMA traz as conclusões do EIA em linguagem acessível ao público.",
+"O EIA faz diagnóstico ambiental, compara alternativas, avalia impactos e propõe medidas para reduzi-los.",
+"A audiência pública apresenta o RIMA e ouve a população."
+],
+"Impactos Socioambientais":[
+"Inversão térmica: uma camada de ar mais quente sobre uma camada fria impede a subida e a dispersão dos poluentes. É mais comum no inverno.",
+"DBO alta indica muita matéria orgânica biodegradável, que consome o oxigênio da água.",
+"Chuva ácida vem dos óxidos de enxofre e de nitrogênio. O efeito estufa se intensifica com CO2 e metano.",
+"Desenvolvimento sustentável atende às necessidades de hoje sem comprometer as gerações futuras."
+]
+};
 const PROPRIAS={
 comum:[
 ["Língua Portuguesa","Assinale a alternativa em que o acento grave indicativo de crase está empregado de acordo com a norma-padrão.",["A reunião da comissão começará às 14h45.","Os documentos foram entregues à ele ontem.","O candidato começou à estudar cedo.","Fomos à pé até a sede da prefeitura.","Refiro-me à esta proposta de cronograma."],"Há crase antes de horas determinadas (às 14h45). Não há crase antes de pronome pessoal (ele), verbo (estudar), palavra masculina (pé) nem pronome demonstrativo como esta."],
@@ -644,7 +854,7 @@ const rs=()=>(resp[perfilId]||=rLer(perfilId));
 function qGravar(){ try{ localStorage.setItem("contagem26-q-"+perfilId,JSON.stringify(bc())); return true; }catch(e){ return false; } }
 function rGravar(){ try{ localStorage.setItem("contagem26-r-"+perfilId,JSON.stringify(rs())); }catch(e){} }
 const METAS=[10,20,30,40];
-const dNorm=o=>({meta:METAS.includes(o&&o.meta)?o.meta:20,dias:o&&o.dias&&typeof o.dias==="object"?o.dias:{}});
+const dNorm=o=>({meta:METAS.includes(o&&o.meta)?o.meta:20,dias:o&&o.dias&&typeof o.dias==="object"?o.dias:{},plano:o&&o.plano&&typeof o.plano==="object"&&Array.isArray(o.plano.lista)?o.plano:null});
 const dLer=id=>{ try{ return dNorm(JSON.parse(localStorage.getItem("contagem26-d-"+id)||"{}")); }catch(e){ return dNorm({}); } };
 const diario={};
 const dc=()=>(diario[perfilId]||=dLer(perfilId));
@@ -698,29 +908,30 @@ function salvarRascunho(){
 }
 function renderTreino(){
   renderRecom();
-  const b=bc(),r=rs(),P=$("trPainel"),ps=todasProvas();
+  const b=bc(),r=rs(),ps=todasProvas();
   const todas=ps.flatMap(p=>p.questoes.map(q=>({p,q,k:p.id+":"+q.n})));
   const discs=[...new Set(todas.map(x=>x.q.disc))];
   const est=d=>{ let tot=0,re=0,ac=0; todas.forEach(x=>{ if(d&&x.q.disc!==d) return; tot++; const h=r[x.k]; if(h&&h.length){ re++; if(h[h.length-1]) ac++; } }); return {tot,re,ac}; };
   const linha=(nome,e)=>`<tr><td>${esc(nome)}</td><td>${e.re} de ${e.tot}</td><td>${e.re?Math.round(e.ac*100/e.re)+"%":"–"}</td></tr>`;
   const D=dc(),h=D.dias[hoje()]||{f:0,a:0},pct=Math.min(100,Math.round(h.f*100/D.meta)),ult=Object.keys(D.dias).sort().reverse().slice(0,7);
   const dia=k=>k.slice(8,10)+"/"+k.slice(5,7)+(k===hoje()?" (hoje)":"");
-  P.innerHTML=`<div class="card"><h3>Treino de hoje</h3>
-  <p>${h.f} de ${D.meta} questões${h.f?`, ${Math.round(h.a*100/h.f)}% de acerto`:""}.${h.f>=D.meta?" Meta do dia cumprida.":""}</p>
+  const feito=h.f>=D.meta,n=feito?10:D.meta-h.f;
+  $("hjPainel").innerHTML=`<div class="card hoje"><h2>Estudo de hoje</h2>
+  <p>${feito?`Meta cumprida: ${h.f} questões hoje${h.f?`, ${Math.round(h.a*100/h.f)}% de acerto`:""}. Se quiser, faça mais ${n}.`:`${h.f} de ${D.meta} questões feitas hoje${h.f?`, ${Math.round(h.a*100/h.f)}% de acerto`:""}.`}</p>
   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${D.meta}" aria-valuenow="${Math.min(h.f,D.meta)}" aria-label="Questões feitas hoje"><i class="v" style="width:${pct}%"></i></div>
-  <div class="linha"><button class="pri" id="trDia">${h.f>=D.meta?"Treinar mais 10":"Fazer o treino de hoje"}</button>
-  <label>Meta por dia <select id="trMeta">${METAS.map(m=>`<option value="${m}"${m===D.meta?" selected":""}>${m} questões</option>`).join("")}</select></label><span class="sync" id="trDSt"></span></div>
-  <p class="aviso">O treino do dia sorteia questões de todas as matérias: primeiro as que você errou, depois as que nunca respondeu e por último as que já acertou. A ordem das questões e das alternativas muda a cada vez.</p>
-  ${ult.length?`<table class="stack"><thead><tr><th>Dia</th><th>Questões</th><th>Acerto</th></tr></thead><tbody>${ult.map(k=>{ const x=D.dias[k]; return `<tr><td>${dia(k)}</td><td>${x.f}${x.f>=D.meta?" (meta cumprida)":""}</td><td>${x.f?Math.round(x.a*100/x.f)+"%":"–"}</td></tr>`; }).join("")}</tbody></table>`:""}</div>
-  <div class="card"><h3>Seu desempenho</h3>
+  <div class="passo"><button id="hjLer"><b>1</b><span>Ler o resumo dos assuntos de hoje</span></button>
+  <button class="pri" id="trDia"><b>2</b><span>Fazer ${n===1?"1 questão":n+" questões"}</span></button></div>
+  <div class="linha"><label>Meta por dia <select id="trMeta">${METAS.map(m=>`<option value="${m}"${m===D.meta?" selected":""}>${m} questões</option>`).join("")}</select></label><span class="sync" id="trDSt" aria-live="polite"></span></div></div>`;
+  $("dsPainel").innerHTML=`${ult.length?`<div class="card"><h3>Últimos dias</h3><table class="stack"><thead><tr><th>Dia</th><th>Questões</th><th>Acerto</th></tr></thead><tbody>${ult.map(k=>{ const x=D.dias[k]; return `<tr><td>${dia(k)}</td><td>${x.f}${x.f>=D.meta?" (meta cumprida)":""}</td><td>${x.f?Math.round(x.a*100/x.f)+"%":"–"}</td></tr>`; }).join("")}</tbody></table></div>`:""}
+  <div class="card"><h3>Acerto por matéria</h3>
   <table class="stack"><thead><tr><th>Disciplina</th><th>Respondidas</th><th>Acerto</th></tr></thead><tbody>${discs.map(d=>linha(d,est(d))).join("")}${discs.length>1?linha("Total",est(null)):""}</tbody></table>
-  <p class="aviso">O acerto conta a última vez que você respondeu cada questão. As questões próprias foram criadas pelo Claude para treino, a partir das matérias do edital. Não são do IBGP e cada uma traz uma explicação depois da resposta.</p>
-  <h3>Novo treino</h3>
+  <p class="aviso">O acerto conta a última vez que você respondeu cada questão. As questões próprias foram criadas pelo Claude para treino, a partir das matérias do edital. Não são do IBGP e cada uma traz uma explicação depois da resposta.</p></div>
+  <div class="card"><h3>Treino por filtro</h3>
   <div class="linha"><select id="trP" aria-label="Prova"><option value="">Todas as provas</option>${ps.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join("")}</select>
   <select id="trD" aria-label="Disciplina"><option value="">Todas as disciplinas</option>${discs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join("")}</select>
   <select id="trM" aria-label="Quais questões"><option value="todas">Todas as questões</option><option value="nao">Só as que ainda não respondi</option><option value="erro">Só as que errei</option></select></div>
-  <div class="linha"><button class="pri" id="trComecar">Começar treino</button><span class="sync" id="trPSt"></span></div></div>
-  <div class="card"><h3>Provas importadas</h3>${b.provas.length?`<table class="stack"><thead><tr><th>Prova</th><th>Questões</th><th>Gabarito</th><th></th></tr></thead><tbody>${b.provas.map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.questoes.length}</td><td>${p.questoes.filter(q=>p.gab[q.n]).length} de ${p.questoes.length}</td><td><div class="linha"><button data-pgab="${esc(p.id)}">Gabarito</button><button data-pdel="${esc(p.id)}">Apagar</button></div></td></tr>`).join("")}</tbody></table>`:`<p>Nenhuma prova do IBGP importada ainda no perfil de ${esc(perfil().nome)}. Use a importação logo abaixo.</p>`}</div>`;
+  <div class="linha"><button class="pri" id="trComecar">Começar treino</button><span class="sync" id="trPSt"></span></div></div>`;
+  $("pvLista").innerHTML=`<div class="card"><h3>Provas importadas</h3>${b.provas.length?`<table class="stack"><thead><tr><th>Prova</th><th>Questões</th><th>Gabarito</th><th></th></tr></thead><tbody>${b.provas.map(p=>`<tr><td>${esc(p.nome)}</td><td>${p.questoes.length}</td><td>${p.questoes.filter(q=>p.gab[q.n]).length} de ${p.questoes.length}</td><td><div class="linha"><button data-pgab="${esc(p.id)}">Gabarito</button><button data-pdel="${esc(p.id)}">Apagar</button></div></td></tr>`).join("")}</tbody></table>`:`<p>Nenhuma prova do IBGP importada ainda no perfil de ${esc(perfil().nome)}. Use a importação logo abaixo.</p>`}</div>`;
 }
 function embaralhar(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function comecar(){
@@ -731,15 +942,45 @@ function comecar(){
   if(!xs.length){ $("trPSt").textContent="Nenhuma questão com esse filtro."; return; }
   iniciar(xs);
 }
-function treinoDia(){
+function planoHoje(){
   const D=dc(),h=D.dias[hoje()]||{f:0,a:0},r=rs(),n=h.f>=D.meta?10:D.meta-h.f;
   const xs=todasProvas().flatMap(p=>p.questoes.filter(q=>p.gab[q.n]&&p.gab[q.n]!=="X").map(q=>[p.id,q.n]));
+  const ok=new Set(xs.map(([p,k])=>p+":"+k));
+  const pl=D.plano;
+  if(pl&&pl.dia===hoje()&&pl.f===h.f&&pl.lista.length===Math.min(n,xs.length)&&pl.lista.every(([p,k])=>ok.has(p+":"+k))) return pl.lista;
   const grupo=([p,k])=>{ const hh=r[p+":"+k]||[]; return !hh.length?1:hh[hh.length-1]?2:0; };
   const lista=[0,1,2].flatMap(g=>embaralhar(xs.filter(x=>grupo(x)===g))).slice(0,n);
+  D.plano={dia:hoje(),f:h.f,lista}; dGravar();
+  return lista;
+}
+function treinoDia(){
+  const lista=planoHoje();
   if(!lista.length){ $("trDSt").textContent="Nenhuma questão com gabarito para treinar."; return; }
+  $("hjResumo").hidden=true;
   iniciar(lista);
 }
+const semAcento=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+function resumoDe(d){
+  const n=semAcento(d),ks=Object.keys(RESUMOS);
+  return ks.find(k=>semAcento(k)===n)||ks.find(k=>n.includes(semAcento(k))||semAcento(k).includes(n))||null;
+}
+function mostrarResumo(){
+  const lista=planoHoje(),R=$("hjResumo");
+  if(!lista.length){ $("trDSt").textContent="Nenhuma questão com gabarito para treinar."; return; }
+  const ps=todasProvas(),cont={};
+  lista.forEach(([pid,n])=>{ const p=ps.find(x=>x.id===pid),q=p&&p.questoes.find(x=>x.n===n); if(q) cont[q.disc]=(cont[q.disc]||0)+1; });
+  const ds=Object.keys(cont).sort((x,y)=>cont[y]-cont[x]);
+  const com=ds.filter(d=>resumoDe(d)),sem=ds.filter(d=>!resumoDe(d));
+  R.innerHTML=`<div class="card"><h2>Resumo de hoje</h2>
+  <p>As ${lista.length} questões de hoje caem nestes assuntos. Leia antes de começar.</p>
+  <p class="aviso">Resumo feito pelo Claude a partir dos assuntos do edital, para revisão rápida. Não é material do IBGP. Na dúvida, vale o texto da lei ou da norma.</p>
+  ${com.map((d,i)=>`<details class="rs"${i<2?" open":""}><summary><span class="t">${esc(d)}</span><span class="c">${cont[d]} ${cont[d]===1?"questão":"questões"}</span></summary><ul>${RESUMOS[resumoDe(d)].map(t=>`<li>${esc(t)}</li>`).join("")}</ul></details>`).join("")}
+  ${sem.length?`<p class="aviso">Ainda sem resumo: ${sem.map(d=>`${esc(d)} (${cont[d]})`).join(", ")}.</p>`:""}
+  <div class="linha"><button class="pri" id="hjIr">Já li, fazer as questões</button></div></div>`;
+  R.hidden=false; R.scrollIntoView({block:"start"});
+}
 function iniciar(xs){
+  ir("hoje"); $("hjResumo").hidden=true;
   sessao={lista:embaralhar(xs.slice()),i:0,ac:0,feitas:0,resp:null,mapa:{}};
   $("trJogo").hidden=false; renderJogo(); $("trJogo").scrollIntoView({block:"start"});
 }
@@ -777,11 +1018,12 @@ function responder(l){
   }
   $("trProx").hidden=false; $("trProx").focus();
 }
-$("v-treino").addEventListener("click",ev=>{
+document.querySelector("main").addEventListener("click",ev=>{
   const a=ev.target.closest("[data-alt]"); if(a){ responder(a.dataset.alt); return; }
   const t=ev.target.closest("button"); if(!t) return;
   if(t.id==="trComecar") comecar();
-  else if(t.id==="trDia") treinoDia();
+  else if(t.id==="trDia"||t.id==="hjIr") treinoDia();
+  else if(t.id==="hjLer") mostrarResumo();
   else if(t.id==="trProx"){ sessao.i++; sessao.resp=null; renderJogo(); $("trJogo").scrollIntoView({block:"start"}); }
   else if(t.id==="trParar"){ sessao=null; $("trJogo").hidden=true; renderTreino(); }
   else if(t.id==="trSalvar") salvarRascunho();
@@ -795,8 +1037,8 @@ $("v-treino").addEventListener("click",ev=>{
     }
   }
 });
-$("v-treino").addEventListener("input",ev=>{ if(ev.target.id==="trGab") mostrarGab(); });
-$("v-treino").addEventListener("change",ev=>{ if(ev.target.id==="trMeta"){ dc().meta=+ev.target.value; dGravar(); renderTreino(); } });
+document.querySelector("main").addEventListener("input",ev=>{ if(ev.target.id==="trGab") mostrarGab(); });
+document.querySelector("main").addEventListener("change",ev=>{ if(ev.target.id==="trMeta"){ dc().meta=+ev.target.value; dGravar(); $("hjResumo").hidden=true; renderTreino(); } });
 $("trPdf").addEventListener("change",async e=>{
   const f=e.target.files[0]; if(!f) return; e.target.value="";
   const st=t=>{ $("trSt").textContent=t; };
