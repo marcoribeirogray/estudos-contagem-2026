@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#ffd84a">
 <link rel="apple-touch-icon" href="icone.png">
 <title>Estudos Contagem 2026</title>
-<meta name="claude:search" content="Plataforma de estudos para o concurso da Prefeitura de Contagem 2026, banca IBGP. Cada candidato tem seu perfil e marca os assuntos do edital como não visto, estudando ou visto, com progresso por disciplina e a data da prova. Tem treino com questões de provas anteriores do IBGP importadas em PDF e conferidas pelo gabarito oficial, a estrutura da prova, backup em arquivo e conferência com o PDF oficial do conteúdo programático. Parece um painel de trilha de estudos ou checklist de edital.">
+<meta name="claude:search" content="Plataforma de estudos para o concurso da Prefeitura de Contagem 2026, banca IBGP. Cada candidato tem seu perfil e marca os assuntos do edital como não visto, estudando ou visto, com progresso por disciplina e a data da prova. Tem treino diário com meta de questões e acompanhamento por dia, questões próprias por matéria com explicação e questões de provas anteriores do IBGP importadas em PDF e conferidas pelo gabarito oficial, a estrutura da prova, backup em arquivo e conferência com o PDF oficial do conteúdo programático. Parece um painel de trilha de estudos ou checklist de edital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -344,7 +344,7 @@ document.addEventListener("click", ev=>{
 });
 $("busca").addEventListener("input", e=>{ busca=e.target.value; renderTrilha(); });
 
-function pacote(){ return JSON.stringify({app:"estudos-contagem-2026",versao:2,perfil:perfilId,cargo:perfil().cargo,exportado:new Date().toISOString(),estados:st(),banco:bc(),respostas:rs()},null,2); }
+function pacote(){ return JSON.stringify({app:"estudos-contagem-2026",versao:2,perfil:perfilId,cargo:perfil().cargo,exportado:new Date().toISOString(),estados:st(),banco:bc(),respostas:rs(),diario:dc()},null,2); }
 $("btnCopiar").addEventListener("click", ()=>{
   const txt = pacote();
   navigator.clipboard.writeText(txt).then(()=>{$("expSt").textContent="Backup copiado. Cole num arquivo de texto e guarde.";}).catch(()=>{ $("impTxt").value=txt; $("expSt").textContent="Não deu para copiar direto; o backup foi colocado na caixa de importar, abaixo, para você copiar."; });
@@ -360,6 +360,7 @@ function importar(txt){
     let nProvas=0;
     if(o.banco&&Array.isArray(o.banco.provas)){ banco[perfilId]={provas:o.banco.provas.filter(x=>x&&typeof x.id==="string"&&Array.isArray(x.questoes)).map(x=>({...x,gab:x.gab&&typeof x.gab==="object"?x.gab:{},textos:Array.isArray(x.textos)?x.textos:[]}))}; nProvas=banco[perfilId].provas.length; qGravar(); }
     if(o.respostas&&typeof o.respostas==="object"){ resp[perfilId]=o.respostas; rGravar(); }
+    if(o.diario&&typeof o.diario==="object"){ diario[perfilId]=dNorm(o.diario); dGravar(); }
     tudo();
     $("impSt").textContent=`Importado: ${Object.keys(limpo).length} assuntos marcados e ${nProvas} provas do treino.`;
   }catch(e){ $("impSt").textContent="Esse texto não é um backup desta plataforma."; }
@@ -631,6 +632,15 @@ const bc=()=>(banco[perfilId]||=qLer(perfilId));
 const rs=()=>(resp[perfilId]||=rLer(perfilId));
 function qGravar(){ try{ localStorage.setItem("contagem26-q-"+perfilId,JSON.stringify(bc())); return true; }catch(e){ return false; } }
 function rGravar(){ try{ localStorage.setItem("contagem26-r-"+perfilId,JSON.stringify(rs())); }catch(e){} }
+const METAS=[10,20,30,40];
+const dNorm=o=>({meta:METAS.includes(o&&o.meta)?o.meta:20,dias:o&&o.dias&&typeof o.dias==="object"?o.dias:{}});
+const dLer=id=>{ try{ return dNorm(JSON.parse(localStorage.getItem("contagem26-d-"+id)||"{}")); }catch(e){ return dNorm({}); } };
+const diario={};
+const dc=()=>(diario[perfilId]||=dLer(perfilId));
+function dGravar(){ try{ localStorage.setItem("contagem26-d-"+perfilId,JSON.stringify(dc())); }catch(e){} }
+const hoje=()=>{ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const RE_REF=/alternativa|anteriores|(todas|nenhuma) as|\b[A-E] e [A-E]\b|\b[A-E], [A-E]\b|\([A-E]\)/i;
+const podeEmbaralhar=(p,q)=>q.alts.length===5&&(p.propria||!q.alts.some(([,t])=>RE_REF.test(t)));
 let rascunho=null,sessao=null;
 
 function renderRecom(){
@@ -682,7 +692,16 @@ function renderTreino(){
   const discs=[...new Set(todas.map(x=>x.q.disc))];
   const est=d=>{ let tot=0,re=0,ac=0; todas.forEach(x=>{ if(d&&x.q.disc!==d) return; tot++; const h=r[x.k]; if(h&&h.length){ re++; if(h[h.length-1]) ac++; } }); return {tot,re,ac}; };
   const linha=(nome,e)=>`<tr><td>${esc(nome)}</td><td>${e.re} de ${e.tot}</td><td>${e.re?Math.round(e.ac*100/e.re)+"%":"–"}</td></tr>`;
-  P.innerHTML=`<div class="card"><h3>Seu desempenho</h3>
+  const D=dc(),h=D.dias[hoje()]||{f:0,a:0},pct=Math.min(100,Math.round(h.f*100/D.meta)),ult=Object.keys(D.dias).sort().reverse().slice(0,7);
+  const dia=k=>k.slice(8,10)+"/"+k.slice(5,7)+(k===hoje()?" (hoje)":"");
+  P.innerHTML=`<div class="card"><h3>Treino de hoje</h3>
+  <p>${h.f} de ${D.meta} questões${h.f?`, ${Math.round(h.a*100/h.f)}% de acerto`:""}.${h.f>=D.meta?" Meta do dia cumprida.":""}</p>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${D.meta}" aria-valuenow="${Math.min(h.f,D.meta)}" aria-label="Questões feitas hoje"><i class="v" style="width:${pct}%"></i></div>
+  <div class="linha"><button class="pri" id="trDia">${h.f>=D.meta?"Treinar mais 10":"Fazer o treino de hoje"}</button>
+  <label>Meta por dia <select id="trMeta">${METAS.map(m=>`<option value="${m}"${m===D.meta?" selected":""}>${m} questões</option>`).join("")}</select></label><span class="sync" id="trDSt"></span></div>
+  <p class="aviso">O treino do dia sorteia questões de todas as matérias: primeiro as que você errou, depois as que nunca respondeu e por último as que já acertou. A ordem das questões e das alternativas muda a cada vez.</p>
+  ${ult.length?`<table class="stack"><thead><tr><th>Dia</th><th>Questões</th><th>Acerto</th></tr></thead><tbody>${ult.map(k=>{ const x=D.dias[k]; return `<tr><td>${dia(k)}</td><td>${x.f}${x.f>=D.meta?" (meta cumprida)":""}</td><td>${x.f?Math.round(x.a*100/x.f)+"%":"–"}</td></tr>`; }).join("")}</tbody></table>`:""}</div>
+  <div class="card"><h3>Seu desempenho</h3>
   <table class="stack"><thead><tr><th>Disciplina</th><th>Respondidas</th><th>Acerto</th></tr></thead><tbody>${discs.map(d=>linha(d,est(d))).join("")}${discs.length>1?linha("Total",est(null)):""}</tbody></table>
   <p class="aviso">O acerto conta a última vez que você respondeu cada questão. As questões próprias foram criadas pelo Claude para treino, a partir das matérias do edital. Não são do IBGP e cada uma traz uma explicação depois da resposta.</p>
   <h3>Novo treino</h3>
@@ -699,7 +718,18 @@ function comecar(){
   if(m==="nao") xs=xs.filter(([p,n])=>!(r[p+":"+n]||[]).length);
   if(m==="erro") xs=xs.filter(([p,n])=>{ const h=r[p+":"+n]||[]; return h.length&&!h[h.length-1]; });
   if(!xs.length){ $("trPSt").textContent="Nenhuma questão com esse filtro."; return; }
-  sessao={lista:embaralhar(xs),i:0,ac:0,feitas:0,resp:null};
+  iniciar(xs);
+}
+function treinoDia(){
+  const D=dc(),h=D.dias[hoje()]||{f:0,a:0},r=rs(),n=h.f>=D.meta?10:D.meta-h.f;
+  const xs=todasProvas().flatMap(p=>p.questoes.filter(q=>p.gab[q.n]&&p.gab[q.n]!=="X").map(q=>[p.id,q.n]));
+  const grupo=([p,k])=>{ const hh=r[p+":"+k]||[]; return !hh.length?1:hh[hh.length-1]?2:0; };
+  const lista=[0,1,2].flatMap(g=>embaralhar(xs.filter(x=>grupo(x)===g))).slice(0,n);
+  if(!lista.length){ $("trDSt").textContent="Nenhuma questão com gabarito para treinar."; return; }
+  iniciar(lista);
+}
+function iniciar(xs){
+  sessao={lista:embaralhar(xs.slice()),i:0,ac:0,feitas:0,resp:null,mapa:{}};
   $("trJogo").hidden=false; renderJogo(); $("trJogo").scrollIntoView({block:"start"});
 }
 function atual(){ const [pid,n]=sessao.lista[sessao.i]; const p=todasProvas().find(x=>x.id===pid); return {p,q:p&&p.questoes.find(x=>x.n===n)}; }
@@ -710,13 +740,14 @@ function renderJogo(){
     renderTreino(); return;
   }
   const {p,q}=atual(); if(!q){ s.i++; renderJogo(); return; }
-  const alts=q.alts.length>=4?q.alts:["A","B","C","D","E"].map(l=>[l,""]);
+  const L="ABCDE",base=q.alts.length>=4?q.alts:[...L].map(l=>[l,""]),alts=podeEmbaralhar(p,q)?embaralhar(base.slice()):base;
+  s.mapa={}; alts.forEach(([l],k)=>{ s.mapa[l]=alts===base?l:L[k]; });
   J.innerHTML=`<div class="linha"><span class="sync">Questão ${s.i+1} de ${s.lista.length} · ${s.ac} ${s.ac===1?"acerto":"acertos"} em ${s.feitas}</span><button id="trParar">Parar</button></div>
   ${p.propria?`<p class="sync">${esc(q.disc)}</p><p class="aviso">Questão própria, criada pelo Claude para treino. Não é do IBGP.</p>`:`<p class="sync">${esc(p.nome)} · Questão ${pad(q.n)} · ${esc(q.disc)} · página ${q.pag} do PDF</p>`}
   ${q.texto!=null&&p.textos&&p.textos[q.texto]?`<details><summary><span class="t">Texto que aparece antes desta questão na prova</span></summary><div class="txtapoio">${esc(p.textos[q.texto])}</div></details>`:""}
   <p class="enun">${esc(q.enun)}</p>
   ${q.alts.length<4?`<p class="aviso">As alternativas desta questão não foram lidas do PDF, talvez por terem figura. Confira na página ${q.pag} da prova e responda pela letra.</p>`:""}
-  ${alts.map(([l,t])=>`<button class="alt" data-alt="${l}"><b>${l})</b><span>${esc(t)}</span></button>`).join("")}
+  ${alts.map(([l,t])=>`<button class="alt" data-alt="${l}"><b>${s.mapa[l]})</b><span>${esc(t)}</span></button>`).join("")}
   <p class="res" id="trFb" aria-live="polite"></p>
   <div class="linha"><button class="pri" id="trProx" hidden>Próxima</button></div>`;
 }
@@ -728,7 +759,8 @@ function responder(l){
   else{
     const ok=l===g; s.feitas++; if(ok) s.ac++;
     document.querySelectorAll("#trJogo .alt").forEach(b=>{ if(b.dataset.alt===g) b.classList.add("ok"); else if(b.dataset.alt===l) b.classList.add("no"); });
-    fb.className="res "+(ok?"ok":"no"); fb.textContent=ok?"Certo.":p.propria?`Errado. A resposta é ${g}.`:`Errado. A resposta do gabarito oficial é ${g}.`;
+    fb.className="res "+(ok?"ok":"no"); const gv=s.mapa[g]||g; fb.textContent=ok?"Certo.":p.propria?`Errado. A resposta é ${gv}.`:`Errado. A resposta do gabarito oficial é ${gv}${gv!==g?`, que na prova é a letra ${g}`:""}.`;
+    const dd=(dc().dias[hoje()]||={f:0,a:0}); dd.f++; if(ok) dd.a++; dGravar();
     if(p.propria&&q.exp) fb.insertAdjacentHTML("afterend",`<p class="txtapoio" id="trExp">${esc(q.exp)}</p>`);
     const h=(rs()[p.id+":"+q.n]||=[]); h.push(ok?1:0); if(h.length>10) h.shift(); rGravar();
   }
@@ -738,6 +770,7 @@ $("v-treino").addEventListener("click",ev=>{
   const a=ev.target.closest("[data-alt]"); if(a){ responder(a.dataset.alt); return; }
   const t=ev.target.closest("button"); if(!t) return;
   if(t.id==="trComecar") comecar();
+  else if(t.id==="trDia") treinoDia();
   else if(t.id==="trProx"){ sessao.i++; sessao.resp=null; renderJogo(); $("trJogo").scrollIntoView({block:"start"}); }
   else if(t.id==="trParar"){ sessao=null; $("trJogo").hidden=true; renderTreino(); }
   else if(t.id==="trSalvar") salvarRascunho();
@@ -752,6 +785,7 @@ $("v-treino").addEventListener("click",ev=>{
   }
 });
 $("v-treino").addEventListener("input",ev=>{ if(ev.target.id==="trGab") mostrarGab(); });
+$("v-treino").addEventListener("change",ev=>{ if(ev.target.id==="trMeta"){ dc().meta=+ev.target.value; dGravar(); renderTreino(); } });
 $("trPdf").addEventListener("change",async e=>{
   const f=e.target.files[0]; if(!f) return; e.target.value="";
   const st=t=>{ $("trSt").textContent=t; };
